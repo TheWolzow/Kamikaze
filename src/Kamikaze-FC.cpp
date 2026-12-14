@@ -33,6 +33,7 @@ TODO:
 #include "control.h"
 #include "espwifi.h"
 #include "estimate.h"
+#include "serial_protocol.h"
 
 //LEDStrip strip(4, 10);  // Пин 4, n светодиодов
 
@@ -54,6 +55,7 @@ void setup() {
   calibrateIMU();
 
   setupWiFi();
+  initSerialProtocol();
 }
 
 void loop() {
@@ -70,4 +72,5 @@ void loop() {
   }
 
   handleCLI();  // Интерфейс командной строки
+  updateSerialProtocol();  // Обновляет связь по Serial (с приложением KamikazeLab)
 }
